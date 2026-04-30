@@ -8,6 +8,9 @@ Very simple React + Vite web UI for Smart Trash Bin controls.
 2. Add:
    - `VITE_API_BASE_URL=http://localhost:8000`
    - `VITE_WEB_INPUT_API_KEY=your-web-secret`
+3. For production (GitHub Pages), create `.env.production` and set:
+   - `VITE_API_BASE_URL=https://your-backend-domain.com`
+   - `VITE_WEB_INPUT_API_KEY=your-web-secret`
 
 ## Run
 

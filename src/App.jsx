@@ -1,6 +1,19 @@
 import { useEffect, useMemo, useState } from "react";
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:8000";
+function resolveApiBaseUrl() {
+  const configured = import.meta.env.VITE_API_BASE_URL?.trim();
+  if (configured) {
+    return configured.replace(/\/+$/, "");
+  }
+
+  if (import.meta.env.DEV) {
+    return "http://localhost:8000";
+  }
+
+  return "";
+}
+
+const API_BASE_URL = resolveApiBaseUrl();
 const API_KEY = import.meta.env.VITE_WEB_INPUT_API_KEY || "";
 
 function App() {
