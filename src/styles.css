@@ -127,6 +127,11 @@ label {
   color: #28405c;
 }
 
+.chip-label {
+  font-weight: 600;
+  color: #28405c;
+}
+
 select,
 .btn {
   min-height: 42px;
@@ -173,6 +178,39 @@ select {
 
 .btn:disabled,
 select:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.chip-group {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.chip {
+  min-width: 52px;
+  min-height: 38px;
+  border-radius: 999px;
+  border: 1px solid #b7c9dc;
+  background: #f2f7fc;
+  color: #24415f;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.chip:hover:not(:disabled) {
+  background: #e8f1fb;
+}
+
+.chip-active {
+  background: #d9ebff;
+  border-color: #4c8edd;
+  color: #144f92;
+}
+
+.chip:disabled {
   opacity: 0.6;
   cursor: not-allowed;
 }
@@ -257,5 +295,9 @@ select:disabled {
   .btn,
   select {
     width: 100%;
+  }
+
+  .chip {
+    width: auto;
   }
 }

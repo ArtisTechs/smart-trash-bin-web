@@ -169,17 +169,21 @@ function App() {
         <h2>Motor Controls</h2>
         <p className="section-text">Select motor and direction.</p>
         <div className="row">
-          <label htmlFor="motor-select">Motor</label>
-          <select
-            id="motor-select"
-            value={selectedMotor}
-            onChange={(event) => setSelectedMotor(event.target.value)}
-            disabled={loading}
-          >
-            <option value="A">A</option>
-            <option value="B">B</option>
-            <option value="C">C</option>
-          </select>
+          <span className="chip-label">Motor</span>
+          <div className="chip-group" role="radiogroup" aria-label="Select motor">
+            {["A", "B", "C"].map((motor) => (
+              <button
+                key={motor}
+                type="button"
+                className={`chip ${selectedMotor === motor ? "chip-active" : ""}`}
+                onClick={() => setSelectedMotor(motor)}
+                disabled={loading}
+                aria-pressed={selectedMotor === motor}
+              >
+                {motor}
+              </button>
+            ))}
+          </div>
         </div>
         <div className="row">
           <button
